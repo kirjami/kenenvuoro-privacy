@@ -32,14 +32,14 @@ Nämä tiedot eivät kerro käyttäjän henkilöllisyydestä kehittäjälle. Keh
 
 ## Missä tiedot säilyvät
 
-- **Isännän puhelin** tallentaa meneillään olevan peli-illan tilan ja isännän nimen sovelluksen yksityiseen tallennustilaan, jotta peliä voi jatkaa, jos sovellus suljetaan.
+- **Isännän puhelin** tallentaa meneillään olevan peli-illan tilan ja isännän nimen sovelluksen yksityiseen tallennustilaan, jotta peliä voi jatkaa, jos sovellus suljetaan. Lisäksi se muistaa aiemmin pelanneiden nimet ja heidän viimeksi käyttämänsä värin (enintään 60 henkilöä), jotta nimiä voi ehdottaa kirjoitettaessa ja värin voi antaa oletuksena. Muisti on vain laitteella.
 - **Vieraan puhelin** tallentaa oman nimensä, isännän osoitteen, liittymiskoodin ja laitetunnisteen, jotta liittyminen onnistuu uudelleen.
 - Tiedot on **jätetty pois** Androidin pilvivarmuuskopioinnista ja laitteelta toiselle siirrosta.
 - Peli-illan aikana pelin tila (nimet, värit, ajat jne.) lähetetään isännän puhelimesta peliin liittyneille vieraiden puhelimille, jotta kaikki näkevät saman pöydän.
 
 ## Verkkoyhteys
 
-Sovellus käyttää internet-oikeutta vain siksi, että puhelimet voivat avata yhteyden toisiinsa **paikallisverkossa**. Yhteys muodostetaan suoraan isännän ja vieraan puhelimen välille liittymiskoodilla (QR-koodi tai käsin syötetty osoite). Sovellus **ei ota yhteyttä kehittäjän palvelimiin** eikä muihinkaan internet-palveluihin.
+Sovellus käyttää internet-oikeutta vain siksi, että puhelimet voivat avata yhteyden toisiinsa **paikallisverkossa**. Yhteys muodostetaan suoraan isännän ja vieraan puhelimen välille liittymiskoodilla (QR-koodi tai käsin syötetty osoite). Sovellus **ei ota yhteyttä kehittäjän palvelimiin.** Ainoa yhteys paikallisverkon ulkopuolelle on päivitystarkistus: kun käyttäjä napauttaa versionumeroa aloitusnäytöllä, sovellus kysyy Google Play -palveluilta (Play Core -kirjasto), onko uusi versio saatavilla. Kysely tehdään vain käyttäjän pyynnöstä, sovellus ei lähetä siinä pelaajien tietoja, ja sen käsittelyyn sovelletaan Googlen tietosuojakäytäntöä.
 
 Huomaa: paikallisverkon yhteyttä ei ole salattu. Liittymiskoodi estää ulkopuolisten liittymisen peliin, mutta samassa verkossa oleva voi periaatteessa nähdä liikenteen. Käytä sovellusta omassa tai luotetussa verkossa (esim. kotona tai oman puhelimen hotspotissa), älä julkisessa Wi-Fissä.
 
@@ -57,6 +57,7 @@ Sovellus **ei pyydä kameran, sijainnin, yhteystietojen, mikrofonin eikä tallen
 ## Kolmannen osapuolen osat
 
 - **QR-koodin skannaus:** liittymisessä käytetään Google Play -palveluiden koodiskanneria (Google ML Kit). Skannaus tapahtuu Googlen osassa; sovellus saa vain luetun koodin eikä kuvaa. Googlen oma käsittely noudattaa [Googlen tietosuojakäytäntöä](https://policies.google.com/privacy).
+- **Päivitystarkistus:** Google Play -palvelut (Play Core) kertovat, onko sovellukseen saatavilla päivitystä. Tarkistus tehdään vain käyttäjän napautuksesta. Googlen käsittely noudattaa [Googlen tietosuojakäytäntöä](https://policies.google.com/privacy).
 - **Puhesynteesi:** sovellus lukee vuorot ja hoputukset ääneen laitteeseen asennetulla puhesynteesimoottorilla (usein Google). Teksti (esim. pelaajan nimi) annetaan laitteen puhemoottorille, jonka käsittelyyn vaikuttaa kyseisen moottorin oma käytäntö. Sovellus ei lähetä tekstiä itse mihinkään.
 
 ## Tietojen säilytys ja poistaminen
@@ -69,7 +70,7 @@ Sovellus ei ole suunnattu erityisesti alle 13-vuotiaille eikä se kerää tietoj
 
 ## Oikeutesi
 
-Koska kehittäjä ei käsittele tai säilytä henkilötietojasi, kehittäjän ei ole mahdollista tunnistaa, hakea tai poistaa niitä. Voit hallita kaikkia tietojasi suoraan laitteellasi kuten yllä on kuvattu.
+Koska kehittäjä ei käsittele tai säilytä henkilötietojasi, kehittäjän ei ole mahdollista tunnistaa, hakea tai poistaa niitä. Voit hallita kaikkia tietojasi suoraan laitteellasi kuten yllä on kuvattu. Sinulla on lisäksi oikeus tehdä valitus tietosuojavaltuutetulle (Suomessa: [tietosuoja.fi](https://tietosuoja.fi)).
 
 ## Muutokset
 
@@ -109,14 +110,14 @@ The developer never receives this data.
 
 ## Where the data is stored
 
-- **The host's phone** stores the state of the current game night and the host's name in the app's private storage so the game can resume if the app is closed.
+- **The host's phone** stores the state of the current game night and the host's name in the app's private storage so the game can resume if the app is closed. It also remembers the names of previous players and the colour each last used (up to 60 people) so names can be suggested while typing and the colour can be a default. This memory stays on the device.
 - **A guest's phone** stores its own name, the host's address, the join code and the device identifier so it can rejoin.
 - This data is **excluded** from Android cloud backup and device-to-device transfer.
 - During a game night, the game state (names, colours, times, etc.) is sent from the host's phone to the guests' phones that have joined, so everyone sees the same table.
 
 ## Network connection
 
-The app uses the internet permission only so that phones can connect to each other on the **local network**. The connection is made directly between the host's and the guest's phone using the join code (a QR code or a manually entered address). The app **does not contact the developer's servers** or any other internet service.
+The app uses the internet permission only so that phones can connect to each other on the **local network**. The connection is made directly between the host's and the guest's phone using the join code (a QR code or a manually entered address). The app **does not contact the developer's servers.** The only connection outside the local network is the update check: when the user taps the version number on the start screen, the app asks Google Play services (the Play Core library) whether a new version is available. The check is made only on the user's request, the app sends no player data in it, and Google's privacy policy applies to its handling.
 
 Please note: the local network connection is not encrypted. The join code prevents outsiders from joining a game, but someone on the same network could in principle observe the traffic. Use the app on your own or a trusted network (for example at home or on your own phone's hotspot), not on public Wi-Fi.
 
@@ -134,6 +135,7 @@ The app **does not request access to the camera, location, contacts, microphone 
 ## Third-party components
 
 - **QR code scanning:** joining uses the Google Play services code scanner (Google ML Kit). Scanning is done by Google's component; the app receives only the decoded code, not an image. Google's own processing is governed by [Google's Privacy Policy](https://policies.google.com/privacy).
+- **Update check:** Google Play services (Play Core) report whether an update is available. The check is made only when the user taps. Google's handling is governed by [Google's Privacy Policy](https://policies.google.com/privacy).
 - **Text-to-speech:** the app reads turns and nudges aloud using the text-to-speech engine installed on the device (often Google's). The text (for example a player's name) is given to the device's speech engine, whose own policy governs its processing. The app does not send the text anywhere itself.
 
 ## Retention and deletion
@@ -146,7 +148,7 @@ The app is not specifically directed at children under 13 and does not collect d
 
 ## Your rights
 
-Because the developer does not process or retain your personal data, the developer cannot identify, retrieve or delete it. You can manage all your data directly on your device as described above.
+Because the developer does not process or retain your personal data, the developer cannot identify, retrieve or delete it. You can manage all your data directly on your device as described above. You also have the right to lodge a complaint with a data protection authority (in Finland: [tietosuoja.fi](https://tietosuoja.fi)).
 
 ## Changes
 
